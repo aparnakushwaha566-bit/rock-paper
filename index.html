@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080b18" />
+  <title>Neon RPS — Arcade Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Neon RPS home">
+        <span class="brand-mark">R<span>✦</span>S</span>
+        <span class="brand-copy"><strong>NEON RPS</strong><small>ARCADE ARENA</small></span>
+      </a>
+      <div class="top-status"><span class="live-dot"></span> SYSTEM ONLINE <span class="top-divider">/</span> PLAYER 01</div>
+      <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true" aria-label="Sound on">♫ <span>Sound on</span></button>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow"><span></span> THE CLASSIC. REIMAGINED.</div>
+      <h1>ROCK <span class="gradient-text">PAPER</span> SCISSORS</h1>
+      <p>Read the move. Beat the machine. Rule the arena.</p>
+    </section>
+
+    <section class="game-panel">
+      <div class="panel-head">
+        <div>
+          <div class="section-kicker">MATCH CONTROL</div>
+          <h2>Choose your battle</h2>
+        </div>
+        <div class="mode-switch" role="group" aria-label="Game mode">
+          <button class="mode-btn active" id="bestMode" type="button" aria-pressed="true">BEST OF 5</button>
+          <button class="mode-btn" id="freeMode" type="button" aria-pressed="false">FREE PLAY</button>
+        </div>
+      </div>
+
+      <div class="scoreboard">
+        <article class="score-card player-score">
+          <span class="score-label">YOU</span><strong id="playerScore">0</strong><span class="score-caption">PLAYER 01</span>
+        </article>
+        <article class="score-card draw-score">
+          <span class="score-label">DRAWS</span><strong id="drawScore">0</strong><span class="score-caption">TIED ROUNDS</span>
+        </article>
+        <article class="score-card cpu-score">
+          <span class="score-label">CPU</span><strong id="cpuScore">0</strong><span class="score-caption">NEON BOT</span>
+        </article>
+      </div>
+
+      <div class="battlefield">
+        <article class="fighter-card you-card">
+          <div class="fighter-top"><span class="fighter-icon">◉</span><span>PLAYER</span><span class="fighter-tag">YOU</span></div>
+          <div class="fighter-emoji" id="playerMove">?</div>
+          <div class="fighter-name" id="playerMoveName">YOUR MOVE</div>
+          <div class="fighter-sub" id="playerSub">Choose a move to begin</div>
+        </article>
+        <div class="versus"><span>VS</span><i></i></div>
+        <article class="fighter-card cpu-card">
+          <div class="fighter-top"><span class="fighter-icon">⌘</span><span>OPPONENT</span><span class="fighter-tag cpu-tag">CPU</span></div>
+          <div class="fighter-emoji" id="cpuMove">?</div>
+          <div class="fighter-name" id="cpuMoveName">NEON BOT</div>
+          <div class="fighter-sub" id="cpuSub">Waiting for your move</div>
+        </article>
+      </div>
+
+      <div class="result-banner" id="resultBanner" aria-live="polite">
+        <span class="result-spark">✦</span><span id="resultText">PICK YOUR MOVE TO START THE MATCH</span><span class="result-spark">✦</span>
+      </div>
+
+      <div class="play-area">
+        <div class="play-heading">
+          <div><div class="section-kicker">MAKE YOUR MOVE</div><h3>How will you play?</h3></div>
+          <span class="play-hint">CHOOSE ONE METHOD</span>
+        </div>
+
+        <div class="play-columns">
+          <section class="camera-card">
+            <div class="camera-head">
+              <div><span class="camera-icon">◉</span><strong>GESTURE CAM</strong></div>
+              <span class="camera-status" id="cameraStatus"><i></i> CAMERA OFF</span>
+            </div>
+            <div class="video-wrap">
+              <video id="webcam" autoplay playsinline muted></video>
+              <canvas id="landmarkCanvas"></canvas>
+              <div class="camera-placeholder" id="cameraPlaceholder">
+                <div class="camera-placeholder-icon">⌁</div>
+                <strong>YOUR CAMERA IS OFF</strong>
+                <small>Start the camera to play with hand gestures</small>
+              </div>
+              <div class="gesture-readout" id="gestureReadout">SHOW YOUR HAND</div>
+            </div>
+            <div class="camera-controls">
+              <button class="primary-btn" id="cameraButton" type="button">◎ START CAMERA</button>
+              <button class="secondary-btn" id="gesturePlayButton" type="button" disabled>▶ PLAY GESTURE</button>
+            </div>
+            <p class="microcopy" id="cameraHelp">Allow camera access when your browser asks. Keep your hand inside the frame.</p>
+          </section>
+
+          <section class="manual-card">
+            <div class="manual-head"><div><span class="manual-icon">✦</span><strong>MANUAL MODE</strong></div><span class="manual-badge">QUICK PLAY</span></div>
+            <p class="manual-intro">Prefer the classic way? Tap a move and let the battle begin.</p>
+            <div class="move-buttons">
+              <button class="move-btn" data-move="rock" type="button"><span class="move-emoji">✊</span><strong>ROCK</strong><small>SMASH IT</small></button>
+              <button class="move-btn" data-move="paper" type="button"><span class="move-emoji">✋</span><strong>PAPER</strong><small>COVER IT</small></button>
+              <button class="move-btn" data-move="scissors" type="button"><span class="move-emoji">✌️</span><strong>SCISSORS</strong><small>CUT IT</small></button>
+            </div>
+            <div class="manual-tip"><span>ⓘ</span> Gesture mode and manual mode share the same scoreboard.</div>
+          </section>
+        </div>
+      </div>
+
+      <div class="bottom-row">
+        <div class="match-info"><span class="info-dot"></span><span id="matchInfo">BEST OF 5 · FIRST TO 3 WINS</span></div>
+        <button class="reset-btn" id="resetButton" type="button">↻ RESET MATCH</button>
+      </div>
+    </section>
+
+    <section class="history-panel">
+      <div class="history-title"><div><div class="section-kicker">YOUR RECENT ACTIVITY</div><h2>Last 5 rounds</h2></div><span class="history-count" id="historyCount">0 / 5</span></div>
+      <div class="history-list" id="historyList"><div class="empty-history">No rounds played yet. Your victories will appear here.</div></div>
+    </section>
+    <footer>NEON RPS <span>•</span> BUILT FOR THE LOVE OF THE GAME</footer>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
